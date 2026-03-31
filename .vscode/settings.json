@@ -1,0 +1,6 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "g++": true
+    },
+    "cmake.sourceDirectory": "/home/kali/TermVedioPlayer/PlayerOnTerm/ghostty"
+}

@@ -1,0 +1,32 @@
+CC = g++
+
+CFLAGS = -std=c++17 -O2 -Wall
+
+
+%: %.cpp
+	@echo "Compiling $< ..."
+	$(CC) $< -o $@ $(CFLAGS)
+	@echo "Running $@..."
+	@echo "\n"
+	@./$@
+	@echo "\n"
+	
+
+
+exe:
+	@target=$(word 2,$(MAKECMDGOALS)); \
+	target=$${target%.cpp}; \
+	echo "Compiling $$target.cpp (Only Exe)..."; \
+	$(CC) $$target.cpp -o $$target $(CFLAGS)
+
+clean:
+	@echo "Cleaning Files..."
+	@for cpp_file in *.cpp; do \
+		exe=$$(basename $$cpp_file .cpp); \
+		if [ -f "$$exe" ]; then \
+			rm -f "$$exe"; \
+			echo "Deleted: $$exe"; \
+		fi; \
+	done
+	@echo "Cleaning Done"
+
